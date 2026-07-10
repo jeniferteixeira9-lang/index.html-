@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Loja Don Burgone Pechincha - Visualização</title>
+<style>
+:root {
+  --bg-primary: #f8fafc;
+  --bg-surface: #ffffff;
+  --bg-sidebar: #0f172a;
+  --text-main: #1e293b;
+  --text-muted: #64748b;
+  --text-white: #ffffff;
+  --border-color: #e2e8f0;
+  --primary: #3b82f6;
+  --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.05), 0 2px 4px -2px rgb(0 0 0 / 0.05);
+  --radius: 12px;
+}
+
+.dark {
+  --bg-primary: #0f172a;
+  --bg-surface: #1e293b;
+  --bg-sidebar: #020617;
+  --text-main: #f1f5f9;
+  --text-muted: #94a3b8;
+  --border-color: #334155;
+  --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.2);
+}
+
+* { box-sizing: border-box; transition: background-color 0.2s, border-color 0.2s; }
+body { margin: 0; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background: var(--bg-primary); color: var(--text-main); }
+
+/* Sidebar */
+.sidebar { position: fixed; left: 0; top: 0; bottom: 0; width: 260px; background: var(--bg-sidebar); color: var(--text-white); padding: 24px; display: flex; flex-direction: column; gap: 8px; z-index: 100; }
+.sidebar h2 { margin: 0 0 20px 0; font-size: 20px; font-weight: 700; color: #f8fafc; letter-spacing: 0.5px; display: flex; align-items: center; gap: 10px; }
+.sidebar a { display: flex; align-items: center; gap: 12px; color: #94a3b8; text-decoration: none; padding: 12px 16px; border-radius: 8px; font-weight: 500; }
+.sidebar a:hover, .sidebar a.active { background: rgba(255,255,255,0.06); color: var(--text-white); }
+.theme-btn { margin-top: auto; background: rgba(255,255,255,0.08); border: none; color: var(--text-white); padding: 12px; border-radius: 8px; cursor: pointer; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 8px; }
+.theme-btn:hover { background: rgba(255,255,255,0.15); }
+
+/* Main Content */
+.main { margin-left: 260px; padding: 40px; max-width: 1400px; }
+.top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 32px; flex-wrap: wrap; gap: 16px; }
+.top h1 { margin: 0; font-size: 28px; font-weight: 700; }
+.search-input { background: var(--bg-surface); border: 1px solid var(--border-color); color: var(--text-main); padding: 12px 16px; border-radius: 8px; width: 300px; font-size: 14px; outline: none; box-shadow: var(--shadow); }
+.search-input:focus { border-color: var(--primary); }
+
+/* Grid de Cards */
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-bottom: 32px; }
+.card { background: var(--bg-surface); border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow); border: 1px solid var(--border-color); display: flex; flex-direction: column; gap: 8px; }
+.card-label { font-size: 14px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
+.num { font-size: 36px; font-weight: 700; color: var(--text-main); }
+
+/* Painéis */
+.panels-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(450px, 1fr)); gap: 24px; }
+.panel { background: var(--bg-surface); border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow); border: 1px solid var(--border-color); height: fit-content; }
+.panel h3 { margin: 0 0 16px 0; font-size: 18px; font-weight: 600; border-bottom: 2px solid var(--bg-primary); padding-bottom: 8px; }
+
+/* Tabelas */
+.table-container { width: 100%; overflow-x: auto; max-height: 280px; overflow-y: auto; border: 1px solid var(--border-color); border-radius: 6px; }
+table { width: 100%; border-collapse: collapse; text-align: left; font-size: 14px; }
+th, td { padding: 12px 16px; border-bottom: 1px solid var(--border-color); }
+th { background: var(--bg-primary); color: var(--text-muted); font-weight: 600; text-transform: uppercase; font-size: 12px; letter-spacing: 0.5px; position: sticky; top: 0; }
+tr:last-child td { border-bottom: none; }
+tr:nth-child(even) td { background: rgba(0,0,0,0.01); }
+.dark tr:nth-child(even) td { background: rgba(255,255,255,0.01); }
+
+/* Esconde botões de excluir caso existam dados antigos injetados */
+td button, .btn-delete { display: none !important; }
+
+@media(max-width: 768px) {
+  .sidebar { width: 70px; padding: 16px 8px; align-items: center; }
+  .sidebar h2, .sidebar a span, .theme-btn span { display: none; }
+  .main { margin-left: 70px; padding: 20px; }
+  .panels-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<div class="sidebar">
+  <h2>🍔 <span>Don Burgone</span></h2>
+  <a href="#" class="active">📊 <span>Dashboard</span></a>
+  <a href="#">⚠️ <span>Pendências</span></a>
+  <a href="#">🧪 <span>Insumos</span></a>
+  <a href="#">📉 <span>Estoque</span></a>
+  <a href="#">✅ <span>Aprovações</span></a>
+  <a href="#">📅 <span>Escala</span></a>
+  <button class="theme-btn" onclick="toggleDark()">🌓 <span>Modo Escuro</span></button>
+</div>
+
+<div class="main">
+  <div class="top">
+    <h1>Loja Don Burgone Pechincha</h1>
+    <input id="search" class="search-input" placeholder="Filtrar dados em tempo real..." onkeyup="filterTables()">
+  </div>
+
+  <div class="cards">
+    <div class="card"><div class="card-label">Pendências</div><div class="num" id="c1">0</div></div>
+    <div class="card"><div class="card-label">Insumos</div><div class="num" id="c2">0</div></div>
+    <div class="card"><div class="card-label">Estoque Baixo</div><div class="num" id="c3">0</div></div>
+    <div class="card"><div class="card-label">Aprovações</div><div class="num" id="c4">0</div></div>
+  </div>
+
+  <div class="panels-grid">
+    <div class="panel">
+      <h3>⚠️ Pendências</h3>
+      <div class="table-container">
+        <table>
+          <thead><tr><th>Descrição</th></tr></thead>
+          <tbody id="pend"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>🧪 Pedidos de Insumo</h3>
+      <div class="table-container">
+        <table>
+          <thead><tr><th>Insumo</th></tr></thead>
+          <tbody id="ins"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>📉 Estoque Baixo ou Zerado</h3>
+      <div class="table-container">
+        <table>
+          <thead><tr><th>Item / Produto</th></tr></thead>
+          <tbody id="est"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>✅ Aprovações Pendentes</h3>
+      <div class="table-container">
+        <table>
+          <thead><tr><th>Solicitação</th></tr></thead>
+          <tbody id="apr"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>📅 Escala Semanal</h3>
+      <div class="table-container">
+        <table>
+          <thead><tr><th style="width: 140px;">Dia</th><th>Funcionário & Horário</th></tr></thead>
+          <tbody id="escala"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>📝 Observações Gerais</h3>
+      <div class="table-container">
+        <table>
+          <thead><tr><th>Observação</th></tr></thead>
+          <tbody id="observacoes"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+function load(){
+ let d=JSON.parse(localStorage.getItem('donBurgonePechincha')||'{}');
+ Object.keys(d).forEach(id=>{
+   let e=document.getElementById(id); 
+   if(e) {
+     e.innerHTML=d[id];
+     // Força a remoção de qualquer célula residual de botões que venha do banco de dados antigo
+     e.querySelectorAll('td:last-child:has(button)').forEach(td => td.remove());
+   }
+ });
+ update();
+}
+
+function update(){
+ c1.textContent=document.querySelectorAll('#pend tr').length;
+ c2.textContent=document.querySelectorAll('#ins tr').length;
+ c3.textContent=document.querySelectorAll('#est tr').length;
+ c4.textContent=document.querySelectorAll('#apr tr').length;
+}
+
+function toggleDark(){document.body.classList.toggle('dark');}
+
+function filterTables(){
+ const q=document.getElementById('search').value.toLowerCase();
+ document.querySelectorAll('tbody tr').forEach(r=>{
+  r.style.display=r.innerText.toLowerCase().includes(q)?'':'none';
+ });
+}
+load();
+</script>
+</body>
+</html>
